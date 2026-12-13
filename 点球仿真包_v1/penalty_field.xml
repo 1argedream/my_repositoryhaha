@@ -1,0 +1,140 @@
+
+<mujoco model="penalty_kick">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic"/>
+  <visual>
+    <global offwidth="1280" offheight="800"/>
+    <headlight ambient="0.38 0.38 0.38" diffuse="0.55 0.55 0.55"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <worldbody>
+    <light pos="8 0 14" dir="0 0 -1" directional="true" castshadow="true"/>
+    <light pos="14 -8 8" dir="-0.4 0.5 -1" directional="true"/>
+
+    <!-- 草地 -->
+    <geom name="pitch" type="plane" size="0 0 0.05" rgba="0.24 0.47 0.26 1"
+          friction="0.9 0.01 0.001"/>
+
+    <!-- 门线（白色，宽 0.12） -->
+    <geom name="goal_line" type="box" pos="0 0 0.001"
+          size="0.06 3.660 0.001" rgba="0.95 0.95 0.95 1"
+          contype="0" conaffinity="0"/>
+
+    <!-- 罚球区 16.5 x 40.32，球门区 5.5 x 18.32（白线宽 0.12） -->
+    <geom name="pa_front" type="box" pos="16.5 0 0.001"
+          size="0.06 20.16 0.001" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0"/>
+    <geom name="pa_side_l" type="box" pos="8.25 -20.16 0.001"
+          size="8.25 0.06 0.001" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0"/>
+    <geom name="pa_side_r" type="box" pos="8.25 20.16 0.001"
+          size="8.25 0.06 0.001" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0"/>
+    <geom name="ga_front" type="box" pos="5.5 0 0.001"
+          size="0.06 9.16 0.001" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0"/>
+    <geom name="ga_side_l" type="box" pos="2.75 -9.16 0.001"
+          size="2.75 0.06 0.001" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0"/>
+    <geom name="ga_side_r" type="box" pos="2.75 9.16 0.001"
+          size="2.75 0.06 0.001" rgba="0.95 0.95 0.95 1" contype="0" conaffinity="0"/>
+
+    <!-- 点球点 -->
+    <geom name="penalty_spot" type="cylinder" pos="11.0 0 0.004"
+          size="0.06 0.004" rgba="0.95 0.95 0.95 1"
+          contype="0" conaffinity="0"/>
+
+    <!-- 门柱 + 横梁 -->
+    <geom name="post_l" type="capsule" size="0.06" rgba="0.97 0.97 0.97 1"
+          fromto="0 -3.720 0 0 -3.720 2.440"/>
+    <geom name="post_r" type="capsule" size="0.06" rgba="0.97 0.97 0.97 1"
+          fromto="0 3.720 0 0 3.720 2.440"/>
+    <geom name="crossbar" type="capsule" size="0.06" rgba="0.97 0.97 0.97 1"
+          fromto="0 -3.720 2.500 0 3.720 2.500"/>
+
+    <!-- 球网（只做视觉，不参与碰撞） -->
+    <geom name="net_back" type="box" pos="-2.0 0 1.220"
+          size="0.01 3.660 1.220" rgba="0.88 0.88 0.90 0.07"
+          contype="0" conaffinity="0"/>
+    <geom name="net_side_l" type="box" pos="-1.0 -3.720 1.220"
+          size="1.000 0.01 1.220" rgba="0.88 0.88 0.90 0.07"
+          contype="0" conaffinity="0"/>
+    <geom name="net_side_r" type="box" pos="-1.0 3.720 1.220"
+          size="1.000 0.01 1.220" rgba="0.88 0.88 0.90 0.07"
+          contype="0" conaffinity="0"/>
+    <geom name="net_top" type="box" pos="-1.0 0 2.440"
+          size="1.000 3.660 0.01" rgba="0.88 0.88 0.90 0.07"
+          contype="0" conaffinity="0"/>
+
+    <!-- 九宫格 -->
+    <geom name="grid_1" type="box" pos="0.005 -2.4400 0.4067" size="0.004 1.1900 0.3767" rgba="0.15 0.65 0.90 0.16" contype="0" conaffinity="0"/>
+      <site name="grid_c1" type="sphere" size="0.025" pos="0.005 -2.4400 0.4067" rgba="1 1 1 0.55"/>
+      <geom name="grid_2" type="box" pos="0.005 0.0000 0.4067" size="0.004 1.1900 0.3767" rgba="0.95 0.82 0.20 0.16" contype="0" conaffinity="0"/>
+      <site name="grid_c2" type="sphere" size="0.025" pos="0.005 0.0000 0.4067" rgba="1 1 1 0.55"/>
+      <geom name="grid_3" type="box" pos="0.005 2.4400 0.4067" size="0.004 1.1900 0.3767" rgba="0.92 0.25 0.35 0.16" contype="0" conaffinity="0"/>
+      <site name="grid_c3" type="sphere" size="0.025" pos="0.005 2.4400 0.4067" rgba="1 1 1 0.55"/>
+      <geom name="grid_4" type="box" pos="0.005 -2.4400 1.2200" size="0.004 1.1900 0.3767" rgba="0.15 0.65 0.90 0.22" contype="0" conaffinity="0"/>
+      <site name="grid_c4" type="sphere" size="0.025" pos="0.005 -2.4400 1.2200" rgba="1 1 1 0.55"/>
+      <geom name="grid_5" type="box" pos="0.005 0.0000 1.2200" size="0.004 1.1900 0.3767" rgba="0.95 0.82 0.20 0.22" contype="0" conaffinity="0"/>
+      <site name="grid_c5" type="sphere" size="0.025" pos="0.005 0.0000 1.2200" rgba="1 1 1 0.55"/>
+      <geom name="grid_6" type="box" pos="0.005 2.4400 1.2200" size="0.004 1.1900 0.3767" rgba="0.92 0.25 0.35 0.22" contype="0" conaffinity="0"/>
+      <site name="grid_c6" type="sphere" size="0.025" pos="0.005 2.4400 1.2200" rgba="1 1 1 0.55"/>
+      <geom name="grid_7" type="box" pos="0.005 -2.4400 2.0333" size="0.004 1.1900 0.3767" rgba="0.15 0.65 0.90 0.28" contype="0" conaffinity="0"/>
+      <site name="grid_c7" type="sphere" size="0.025" pos="0.005 -2.4400 2.0333" rgba="1 1 1 0.55"/>
+      <geom name="grid_8" type="box" pos="0.005 0.0000 2.0333" size="0.004 1.1900 0.3767" rgba="0.95 0.82 0.20 0.28" contype="0" conaffinity="0"/>
+      <site name="grid_c8" type="sphere" size="0.025" pos="0.005 0.0000 2.0333" rgba="1 1 1 0.55"/>
+      <geom name="grid_9" type="box" pos="0.005 2.4400 2.0333" size="0.004 1.1900 0.3767" rgba="0.92 0.25 0.35 0.28" contype="0" conaffinity="0"/>
+      <site name="grid_c9" type="sphere" size="0.025" pos="0.005 2.4400 2.0333" rgba="1 1 1 0.55"/>
+
+    <!-- ================= 机器人 ================= -->
+    <body name="robot" pos="12.45 0 0.06">
+      <freejoint name="root"/>
+
+      <geom name="base" type="box" size="0.22 0.18 0.06" rgba="0.20 0.22 0.26 1"
+            contype="1" conaffinity="0"/>
+      <geom name="wheel_l1" type="cylinder" pos="0.15 -0.19 0.00" size="0.06 0.03"
+            euler="90 0 0" rgba="0.10 0.10 0.12 1" contype="1" conaffinity="0"/>
+      <geom name="wheel_l2" type="cylinder" pos="-0.15 -0.19 0.00" size="0.06 0.03"
+            euler="90 0 0" rgba="0.10 0.10 0.12 1" contype="1" conaffinity="0"/>
+      <geom name="wheel_r1" type="cylinder" pos="0.15 0.19 0.00" size="0.06 0.03"
+            euler="90 0 0" rgba="0.10 0.10 0.12 1" contype="1" conaffinity="0"/>
+      <geom name="wheel_r2" type="cylinder" pos="-0.15 0.19 0.00" size="0.06 0.03"
+            euler="90 0 0" rgba="0.10 0.10 0.12 1" contype="1" conaffinity="0"/>
+      <geom name="pillar" type="capsule" size="0.05" rgba="0.30 0.33 0.38 1"
+            contype="1" conaffinity="0"
+            fromto="-0.02 0 0.05 0.080 0 0.380"/>
+
+      <!-- 大腿（髋：俯仰） -->
+      <body name="thigh" pos="0.1 0 0.4">
+        <joint name="hip" type="hinge" axis="0 1 0" range="-100 75"
+               armature="0.02" damping="0.6"/>
+        <geom name="thigh_geom" type="capsule" size="0.042" rgba="0.85 0.30 0.20 1"
+              contype="1" conaffinity="1" fromto="0 0 0 0 0 -0.26"/>
+        <!-- 小腿（膝：俯仰） -->
+        <body name="shank" pos="0 0 -0.26">
+          <joint name="knee" type="hinge" axis="0 1 0" range="-150 5"
+                 armature="0.015" damping="0.4"/>
+          <geom name="shank_geom" type="capsule" size="0.034" rgba="0.92 0.45 0.15 1"
+                contype="1" conaffinity="1" fromto="0 0 0 0 0 -0.26"/>
+          <!-- 脚（击球面） -->
+          <body name="foot" pos="0 0 -0.26">
+            <geom name="foot_geom" type="box" pos="0.01 0 -0.025" size="0.055 0.05 0.03"
+                  rgba="0.95 0.85 0.10 1" contype="1" conaffinity="1"
+                  friction="0.7 0.01 0.001" solref="0.006 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ================= 球 ================= -->
+    <body name="ball" pos="11.0 0 0.11">
+      <freejoint name="ball_free"/>
+      <geom name="ball_geom" type="sphere" size="0.11" mass="0.43"
+            rgba="1 1 1 1" friction="0.6 0.005 0.0001"
+            solref="-60000 -0.62" condim="3"/>
+      <site name="ball_center" type="sphere" size="0.012" rgba="1 0.2 0.2 0.9"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="hip_servo" joint="hip" kp="260.0" kv="14.0" ctrlrange="-100 75"/>
+    <position name="knee_servo" joint="knee" kp="150.0" kv="8.0" ctrlrange="-150 5"/>
+  </actuator>
+<keyframe><key name="kick" qpos="12.450000 0.000000 0.060000 1.000000 0.000000 0.000000 0.000000 0.261799 -1.570796 11.000000 0.000000 0.110000 1.000000 0.000000 0.000000 0.000000" qvel="0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 -11.578947 2.568421 6.684311 0.000000 0.000000 0.000000"/></keyframe>
+</mujoco>
